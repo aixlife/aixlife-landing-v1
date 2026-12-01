@@ -58,6 +58,19 @@ export function Hero() {
             <span className="block text-ink mt-2">성장시킵니다</span>
           </h1>
 
+          <div className="mb-6 space-y-1">
+            <p className="text-lg font-bold text-ink">메인 강사 나민수</p>
+            <p className="text-sm font-medium text-sub sm:text-base">AI 사장학교 대표 &amp; 메이크패밀리 CPO</p>
+            <a
+              href="https://open.kakao.com/me/naminsoo_ai"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 items-center font-bold text-brand-light underline underline-offset-4"
+            >
+              나민수 1:1 카카오톡
+            </a>
+          </div>
+
           {/* Definition Line */}
           <p className="text-base md:text-lg text-brand-light/80 font-medium mb-6 tracking-wide">
             사람이 방향을 잡고, AI가 실행합니다 — AI 직원(에이전트) 제품을 만들고 가르치는 기업

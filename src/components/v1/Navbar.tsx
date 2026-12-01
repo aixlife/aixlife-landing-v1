@@ -10,7 +10,7 @@ const NAV_LINKS = [
   { name: "강의 주제", href: "#topics" },
   { name: "교육 실적", href: "#portfolio" },
   { name: "교육 특징", href: "#features" },
-  { name: "문의하기", href: "#contact" },
+  { name: "문의하기", href: "https://pf.kakao.com/_LVxlXxj/chat" },
 ];
 
 export function Navbar() {
@@ -133,7 +133,13 @@ export function Navbar() {
                     <a
                       key={link.name}
                       href={link.href}
-                      onClick={(e) => scrollToSection(e, link.href)}
+                      onClick={(e) => {
+                        if (link.href.startsWith("#")) {
+                          scrollToSection(e, link.href);
+                        } else {
+                          setIsOpen(false);
+                        }
+                      }}
                       className="group py-6 border-b border-ink/10 flex items-center justify-between"
                     >
                       <span className="text-3xl md:text-5xl font-black text-ink uppercase group-hover:text-brand-light transition-colors tracking-tighter">

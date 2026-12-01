@@ -81,7 +81,9 @@ export function AixlifeAbout() {
           </h3>
           <div className="text-lg md:text-xl text-sub font-medium leading-relaxed max-w-4xl mx-auto space-y-4">
             <p className="break-keep text-balance">
-              안녕하세요, AIMAX <strong className="text-ink">나민수</strong>입니다.
+              메인 강사 <strong className="text-ink">나민수</strong>
+              <br />
+              AI 사장학교 대표 &amp; 메이크패밀리 CPO
             </p>
             <p className="break-keep text-balance">
               저는 AI가 단순한 도구가 아닌, 업무의 본질을 바꾸는 파트너가 될 수 있다고 믿습니다.<br className="hidden lg:block"/>
