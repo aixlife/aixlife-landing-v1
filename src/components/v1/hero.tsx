@@ -61,14 +61,6 @@ export function Hero() {
           <div className="mb-6 space-y-1">
             <p className="text-lg font-bold text-ink">메인 강사 나민수</p>
             <p className="text-sm font-medium text-sub sm:text-base">AI 사장학교 대표 &amp; 메이크패밀리 CPO</p>
-            <a
-              href="https://open.kakao.com/me/naminsoo_ai"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center font-bold text-brand-light underline underline-offset-4"
-            >
-              나민수 1:1 카카오톡
-            </a>
           </div>
 
           {/* Definition Line */}

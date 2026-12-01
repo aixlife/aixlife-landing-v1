@@ -27,8 +27,8 @@ export function Contact() {
               </div>
 
               <div>
-                <p className="text-sm text-gray-500 font-bold uppercase mb-3 tracking-widest">Phone</p>
-                <a href="tel:0266727781" className="text-4xl sm:text-5xl font-black text-ink tracking-tight hover:text-brand-light transition-colors block">02-6672-7781</a>
+                <p className="text-sm text-gray-500 font-bold uppercase mb-3 tracking-widest">나민수 강사 직통</p>
+                <a href="tel:+821037090516" className="text-4xl sm:text-5xl font-black text-ink tracking-tight hover:text-brand-light transition-colors block">010-3709-0516</a>
               </div>
             </div>
           </FadeIn>

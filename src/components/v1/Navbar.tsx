@@ -155,7 +155,7 @@ export function Navbar() {
                   <span className="text-xl font-bold text-ink">
                     makefamily@makefamily.kr
                   </span>
-                  <p className="text-xl font-bold text-ink mt-2">02-6672-7781</p>
+                  <a href="tel:+821037090516" className="block text-xl font-bold text-ink mt-2">나민수 강사 직통 010-3709-0516</a>
                 </div>
               </div>
             </motion.div>

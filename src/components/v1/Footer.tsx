@@ -28,7 +28,7 @@ export function Footer() {
               <a href="mailto:makefamily@makefamily.kr" className="block text-gray-400 hover:text-brand-light transition-colors text-lg font-bold">
                 makefamily@makefamily.kr
               </a>
-              <a href="tel:0266727781" className="block text-gray-400 hover:text-brand-light transition-colors text-lg font-bold">02-6672-7781</a>
+              <a href="tel:+821037090516" className="block text-gray-400 hover:text-brand-light transition-colors text-lg font-bold">나민수 강사 직통 010-3709-0516</a>
               <a href="https://pf.kakao.com/_LVxlXxj/chat" target="_blank" rel="noopener noreferrer" className="block text-gray-400 hover:text-brand-light transition-colors text-lg font-bold">
                 카카오톡 상담
               </a>
@@ -50,7 +50,7 @@ export function Footer() {
         <div className="text-gray-500 text-sm font-medium leading-relaxed space-y-1 mb-10 break-keep">
           <p>상호 (주)메이크패밀리 · 대표 윤동규 · 사업자등록번호 537-87-01496 · 통신판매업 제2020-서울금천-0389호</p>
           <p>주소 경기도 광명시 일직로 43, GIDC A동 2513호 · 개인정보보호책임자 윤동규</p>
-          <p>이메일 makefamily@makefamily.kr · 전화 02-6672-7781 · 호스팅 Vercel Inc.</p>
+          <p>이메일 makefamily@makefamily.kr · <a href="tel:+821037090516">나민수 강사 직통 010-3709-0516</a> · 호스팅 Vercel Inc.</p>
         </div>
 
         {/* Bottom Bar */}
