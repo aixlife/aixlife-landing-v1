@@ -1,28 +1,29 @@
 import { FadeIn, StaggerContainer, StaggerItem } from "@/components/ui/fade-in";
+import { Button } from "@/components/ui/button";
 import { ArrowUpRight } from "lucide-react";
 
 type Product = {
   name: string;
   tag: string;
   desc: string;
-  stack: string;
-  url?: string;
+  stack?: string;
+  action?: { label: string; href: string };
+  secondary?: { label: string; href: string };
 };
 
 const PRODUCTS: Product[] = [
   {
-    name: "AIMAX AI 직원",
-    tag: "자체 개발 · 사용자 3,000명",
-    desc: "사장님 대신 블로그 글쓰기, 견적서, 고객 찾기, 사무 정리를 맡는 AI 직원 서비스. 운영 웹앱과 Mac/Windows 로컬 에이전트로 구성되며, 사용자 3,000명이 쓰고 있습니다.",
-    stack: "Claude API (Claude Sonnet) 글쓰기·판단 엔진",
-    url: "https://api.aimax.ai.kr",
+    name: "콘텐츠플래닛",
+    tag: "영상 제작 시스템",
+    desc: "참고 영상 찾기, 기획, 촬영 준비를 AI로 연결하고 전문 편집자가 완성합니다. 실제 제작 영상과 작업 화면을 볼 수 있습니다.",
+    action: { label: "영상 제작 사례 보기", href: "https://api.aimax.ai.kr/#works" },
+    secondary: { label: "AI 직원 로그인", href: "https://api.aimax.ai.kr/app" },
   },
   {
-    name: "AIxSCHOOL",
-    tag: "AI 직원 양성학교 · 2026년 10월 개강",
-    desc: "비개발자가 AI 직원(에이전트)을 직접 만들고 자동화팀으로 연결하는 12개월 과정과 실습 플랫폼. 글감 하나로 스레드 글·카드뉴스·숏폼 대본을 만드는 콘텐츠 자동화팀 등을 제공합니다.",
-    stack: "AI 에이전트 템플릿 · 멀티 에이전트 워크플로우",
-    url: "https://aixschool.kr",
+    name: "AI 사장학교",
+    tag: "2기 대기 등록 중",
+    desc: "내 일을 맡길 AI 직원을 직접 만들고 팀으로 연결하는 12개월 과정입니다. 2기 입학설명회와 대기 등록 방법을 확인할 수 있습니다.",
+    action: { label: "2기 입학 안내 보기", href: "https://aixschool.kr/#admission" },
   },
   {
     name: "고객사 맞춤 AI 자동화",
@@ -59,15 +60,44 @@ export function Products() {
 
         <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {PRODUCTS.map((p) => {
+            if (p.action) {
+              return (
+                <StaggerItem key={p.name}>
+                  <div className="flex h-full flex-col rounded-3xl border-2 border-primary bg-surface p-8 md:p-10">
+                    <h4 className="mb-4 break-keep text-3xl font-black tracking-tighter text-ink md:text-4xl">{p.name}</h4>
+                    <span className="mb-6 inline-flex self-start rounded-full bg-primary/20 px-3 py-1 text-sm font-bold text-brand-light">
+                      {p.tag}
+                    </span>
+                    <p className="mb-6 break-keep text-lg font-medium leading-relaxed text-sub md:text-xl">{p.desc}</p>
+                    <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2">
+                      <Button asChild className="min-h-11 gap-2 px-4 font-bold">
+                        <a href={p.action.href} target="_blank" rel="noopener noreferrer">
+                          {p.action.label}
+                          <ArrowUpRight className="size-4" aria-hidden="true" />
+                        </a>
+                      </Button>
+                      {p.secondary && (
+                        <a
+                          href={p.secondary.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex min-h-11 items-center text-sm font-bold text-brand-light underline underline-offset-4"
+                        >
+                          {p.secondary.label}
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                </StaggerItem>
+              );
+            }
+
             const Inner = (
               <div className="h-full border-2 border-primary rounded-3xl p-8 md:p-10 group hover:bg-primary transition-colors">
                 <div className="flex items-start justify-between gap-4 mb-4">
                   <h4 className="text-3xl md:text-4xl font-black text-ink group-hover:text-white tracking-tighter transition-colors break-keep">
                     {p.name}
                   </h4>
-                  {p.url && (
-                    <ArrowUpRight className="shrink-0 w-8 h-8 text-brand-light group-hover:text-white transition-colors" />
-                  )}
                 </div>
                 <span className="inline-flex items-center px-3 py-1 rounded-full bg-primary/20 text-brand-light text-sm font-bold mb-6 group-hover:bg-white/20 group-hover:text-white transition-colors">
                   {p.tag}
@@ -77,19 +107,12 @@ export function Products() {
                 </p>
                 <p className="text-sm font-bold text-gray-500 group-hover:text-white/70 tracking-wide transition-colors">
                   {p.stack}
-                  {p.url && <span className="ml-2">· {p.url.replace("https://", "")}</span>}
                 </p>
               </div>
             );
             return (
               <StaggerItem key={p.name}>
-                {p.url ? (
-                  <a href={p.url} target="_blank" rel="noopener noreferrer" className="block h-full">
-                    {Inner}
-                  </a>
-                ) : (
-                  Inner
-                )}
+                {Inner}
               </StaggerItem>
             );
           })}
